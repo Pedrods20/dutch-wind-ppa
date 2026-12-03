@@ -6,6 +6,8 @@ otherwise, with attribution to Energy-Charts.info. Only yearly aggregate
 capture rates are published, never the generation series.
 """
 
+import time
+from collections.abc import Callable
 from pathlib import Path
 
 import httpx
@@ -43,9 +45,19 @@ def _wind(raw: dict) -> pl.DataFrame | None:
 
 
 def capture_rate(
-    y: int, price_df: pl.DataFrame, client: httpx.Client | None = None, *, raw: Path | None = None
+    y: int,
+    price_df: pl.DataFrame,
+    client: httpx.Client | None = None,
+    *,
+    raw: Path | None = None,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> float | None:
-    """Fleet capture rate over the price intervals, or None if unavailable or under 95 % covered."""
+    """Fleet capture rate over the price intervals, or None if unavailable or under 95 % covered.
+
+    "Unavailable" means the API has no data for the year (an HTTP 4xx answer or
+    no wind series). Network failures and malformed responses are raised, so a
+    year never drops out of the validation table silently.
+    """
     try:
         data = get_json(
             URL.format(y=y, y1=y + 1),
@@ -53,9 +65,12 @@ def capture_rate(
             _validate,
             client,
             raw=raw,
+            sleep=sleep,
         )
-    except (httpx.HTTPError, ValueError):
-        return None
+    except httpx.HTTPStatusError as err:
+        if 400 <= err.response.status_code < 500:
+            return None
+        raise
     gen = _wind(data)
     if gen is None or gen.height < 2:
         return None

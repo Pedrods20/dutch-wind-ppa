@@ -61,3 +61,20 @@ def test_returns_none_when_unavailable(tmp_path):
         2019, prices_hourly([1.0, 2.0]), client_for([1.0], [1.0], status=404), raw=tmp_path
     )
     assert r is None
+
+
+def test_network_failure_is_raised_not_swallowed(tmp_path):
+    def handler(request):
+        raise httpx.ConnectError("down", request=request)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    with pytest.raises(httpx.ConnectError):
+        capture_rate(2019, prices_hourly([1.0, 2.0]), client, raw=tmp_path, sleep=lambda s: None)
+
+
+def test_malformed_response_is_raised(tmp_path):
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, json={"oops": 1}))
+    )
+    with pytest.raises(ValueError):
+        capture_rate(2019, prices_hourly([1.0, 2.0]), client, raw=tmp_path, sleep=lambda s: None)

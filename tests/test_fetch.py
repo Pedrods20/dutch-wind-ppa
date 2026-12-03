@@ -119,3 +119,56 @@ def test_dropped_connection_is_retried(tmp_path):
         "https://e.test/p", "x.json", must_have_price, client, raw=tmp_path, sleep=lambda s: None
     )
     assert out == {"price": [7]} and len(calls) == 2
+
+
+def test_mistyped_cache_is_refetched(tmp_path):
+    # Valid JSON of the wrong shape: a validator reading raw.get(...) raises AttributeError.
+    (tmp_path / "x.json").write_text("[1, 2]")
+
+    def uses_get(raw):
+        if raw.get("price") is None:
+            raise ValueError("no price")
+
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, json={"price": [4]}))
+    )
+    out = get_json(
+        "https://e.test/p", "x.json", uses_get, client, raw=tmp_path, sleep=lambda s: None
+    )
+    assert out == {"price": [4]}
+
+
+def is_pk(blob: bytes) -> None:
+    if not blob.startswith(b"PK"):
+        raise ValueError("not a zip")
+
+
+def test_get_bytes_validates_retries_and_never_caches_bad_body(tmp_path):
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        assert not (tmp_path / "z.zip").exists(), "cache written before a valid body"
+        if len(calls) == 1:
+            raise httpx.ReadTimeout("slow", request=request)
+        if len(calls) == 2:
+            return httpx.Response(200, content=b"<html>error page</html>")
+        return httpx.Response(200, content=b"PK-good")
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    out = get_bytes(
+        "https://k.test/z.zip", "z.zip", client, raw=tmp_path, validate=is_pk, sleep=lambda s: None
+    )
+    assert out == b"PK-good" and len(calls) == 3
+    assert (tmp_path / "z.zip").read_bytes() == b"PK-good"
+
+
+def test_get_bytes_discards_corrupt_cache(tmp_path):
+    (tmp_path / "z.zip").write_bytes(b"truncated")
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, content=b"PK-new"))
+    )
+    out = get_bytes(
+        "https://k.test/z.zip", "z.zip", client, raw=tmp_path, validate=is_pk, sleep=lambda s: None
+    )
+    assert out == b"PK-new"

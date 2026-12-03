@@ -83,11 +83,25 @@ def power_mw(fh_m_s: np.ndarray, park_mw: float = PARK_MW) -> np.ndarray:
     return np.where(v >= CUT_OUT, 0.0, park_mw * share)
 
 
+def _check_zip(blob: bytes) -> None:
+    """A KNMI archive must be a readable zip holding exactly one file."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+            if len(z.namelist()) != 1 or z.testzip() is not None:
+                raise ValueError("unexpected KNMI archive contents")
+    except zipfile.BadZipFile as err:
+        raise ValueError("not a zip archive") from err
+
+
 def load_station(station: int) -> pl.DataFrame:
     """All hourly observations for a station across KNMI's decade archives."""
     parts = []
     for period in PERIODS:
-        blob = get_bytes(KNMI_URL.format(st=station, period=period), f"knmi_{station}_{period}.zip")
+        blob = get_bytes(
+            KNMI_URL.format(st=station, period=period),
+            f"knmi_{station}_{period}.zip",
+            validate=_check_zip,
+        )
         if blob is None:  # e.g. 215 has no 2001-2010 archive
             continue
         with zipfile.ZipFile(io.BytesIO(blob)) as z:

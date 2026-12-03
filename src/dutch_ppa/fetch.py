@@ -51,8 +51,8 @@ def get_json(
             data = json.loads(path.read_text(encoding="utf-8"))
             validate(data)
             return data
-        except ValueError:
-            path.unlink()  # poisoned cache: drop it and fetch again
+        except (ValueError, TypeError, AttributeError, KeyError):
+            path.unlink()  # poisoned or mistyped cache: drop it and fetch again
 
     client = _client(client)
     for attempt in range(len(BACKOFF_S) + 1):
@@ -83,16 +83,53 @@ def get_json(
 
 
 def get_bytes(
-    url: str, cache_name: str, client: httpx.Client | None = None, *, raw: Path | None = None
+    url: str,
+    cache_name: str,
+    client: httpx.Client | None = None,
+    *,
+    raw: Path | None = None,
+    validate: Callable[[bytes], None] | None = None,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> bytes | None:
-    """Download a binary file once. Returns None when the server has no such file (403/404)."""
+    """Download a binary file once. Returns None when the server has no such file (403/404).
+
+    Like get_json, the body is validated before it is cached and a cached file
+    that fails validation is dropped and fetched again.
+    """
+    check = validate or (lambda blob: None)
     path = (raw or RAW) / cache_name
     if path.exists():
-        return path.read_bytes()
-    resp = _client(client).get(url)
-    if resp.status_code in (403, 404):  # KNMI's CDN answers 403 for a missing file
-        return None
-    resp.raise_for_status()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(resp.content)
-    return resp.content
+        blob = path.read_bytes()
+        try:
+            check(blob)
+            return blob
+        except ValueError:
+            path.unlink()
+
+    client = _client(client)
+    for attempt in range(len(BACKOFF_S) + 1):
+        last = attempt == len(BACKOFF_S)
+        try:
+            resp = client.get(url)
+        except httpx.TransportError:
+            if last:
+                raise
+            sleep(BACKOFF_S[attempt])
+            continue
+        if resp.status_code in (403, 404):  # KNMI's CDN answers 403 for a missing file
+            return None
+        if resp.status_code >= 500 and not last:
+            sleep(BACKOFF_S[attempt])
+            continue
+        resp.raise_for_status()
+        try:
+            check(resp.content)
+        except ValueError:
+            if last:
+                raise
+            sleep(BACKOFF_S[attempt])
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(resp.content)
+        return resp.content
+    raise AssertionError("unreachable")
