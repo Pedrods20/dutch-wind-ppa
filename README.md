@@ -3,7 +3,7 @@
 **How much more can an industrial buyer pay for a flat power block before it
 costs more than a pay-as-produced Dutch wind PPA?**
 
-Site: <https://pedrods20.github.io/dutch-wind-ppa/>
+Site: <https://pedrods20.github.io/dutch-wind-ppa/> · All projects: <https://pedrods20.github.io/>
 
 A reproducible case study on observed Dutch day-ahead prices and KNMI wind
 data. It prices the break-even premium the way a desk would quote it, and

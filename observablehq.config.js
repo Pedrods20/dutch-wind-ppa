@@ -31,7 +31,8 @@ main.observablehq p code, main.observablehq li code { overflow-wrap: anywhere; }
   footer: () =>
     `Prices: Bundesnetzagentur | SMARD.de via Energy-Charts. Wind: KNMI. Both CC BY 4.0. ` +
     `<a href="https://github.com/Pedrods20/dutch-wind-ppa">Source and method on GitHub</a> Â· ` +
-    `Companion project: <a href="https://github.com/Pedrods20/german-power-research">German Power Market Research</a>.`,
+    `Companion project: <a href="https://github.com/Pedrods20/german-power-research">German Power Market Research</a> · ` +
+    `<a href="https://pedrods20.github.io/">All projects</a>.`,
 
   // Project pages are served under /<repository>/.
   base: process.env.DWP_BASE_PATH ?? "/",
