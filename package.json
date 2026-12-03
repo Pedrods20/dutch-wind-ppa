@@ -1,0 +1,22 @@
+{
+  "name": "dutch-wind-ppa-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static site for the Dutch wind PPA pricing lab.",
+  "scripts": {
+    "dev": "observable preview",
+    "build": "observable build",
+    "test": "node --test \"site/components/*.test.js\"",
+    "clean": "observable clean"
+  },
+  "dependencies": {
+    "@observablehq/framework": "^1.13.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
