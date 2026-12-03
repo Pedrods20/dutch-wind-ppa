@@ -1,0 +1,129 @@
+BRON: KONINKLIJK NEDERLANDS METEOROLOGISCH INSTITUUT (KNMI)
+Opmerking: door stationsverplaatsingen en veranderingen in waarneemmethodieken zijn deze tijdreeksen van uurwaarden mogelijk inhomogeen! Dat betekent dat deze reeks van gemeten waarden niet geschikt is voor trendanalyse. Voor studies naar klimaatverandering verwijzen we naar de gehomogeniseerde dagreeksen <http://www.knmi.nl/nederland-nu/klimatologie/daggegevens> of de Centraal Nederland Temperatuur <http://www.knmi.nl/kennis-en-datacentrum/achtergrond/centraal-nederland-temperatuur-cnt>.
+
+SOURCE: ROYAL NETHERLANDS METEOROLOGICAL INSTITUTE (KNMI)
+Comment: These time series are inhomogeneous because of station relocations and changes in observation techniques. As a result, these series are not suitable for trend analysis. For climate change studies we refer to the homogenized series of daily data <http://www.knmi.nl/nederland-nu/klimatologie/daggegevens> or the Central Netherlands Temperature <http://www.knmi.nl/kennis-en-datacentrum/achtergrond/centraal-nederland-temperatuur-cnt>.
+
+YYYYMMDD  = datum (YYYY=jaar,MM=maand,DD=dag) / date (YYYY=year,MM=month,DD=day)
+HH        = tijd (HH=uur, UT.12 UT=13 MET, 14 MEZT. Uurvak 05 loopt van 04.00 UT tot 5.00 UT / time (HH uur/hour, UT. 12 UT=13 MET, 14 MEZT. Hourly division 05 runs from 04.00 UT to 5.00 UT
+DD        = Windrichting (in graden) gemiddeld over de laatste 10 minuten van het afgelopen uur (360=noord, 90=oost, 180=zuid, 270=west, 0=windstil, 990=veranderlijk) / Mean wind direction (in degrees) for the 10-minute period preceding the observation time stamp (360=north, 90=east, 180=south, 270=west, 0=calm, 990=variable)
+FH        = Windsnelheid (in 0.1 m/s) gemiddeld over het afgelopen uur / Mean wind speed (in 0.1 m/s) for the hour preceding the observation time stamp
+FF        = Windsnelheid (in 0.1 m/s) gemiddeld over de laatste 10 minuten van het afgelopen uur / Mean wind speed (in 0.1 m/s) for the 10-minute period preceding the observation time stamp
+FX        = Hoogste windstoot (3 seconde gemiddelde windsnelheid; in 0.1 m/s) gemeten in het afgelopen uur / Maximum wind gust (3 second mean wind speed; in 0.1 m/s) in the preceding hour
+T         = Temperatuur (in 0.1 graden Celsius) op 1.50 m hoogte tijdens de waarneming / Temperature (in 0.1 degrees Celsius) at 1.50 m at the time of observation
+T10N      = Minimumtemperatuur (in 0.1 graden Celsius) op 10 cm hoogte in de afgelopen 6 uur / Minimum temperature (in 0.1 degrees Celsius) at 0.1 m inthe preceding 6-hour period
+TD        = Dauwpuntstemperatuur (in 0.1 graden Celsius) op 1.50 m hoogte tijdens de waarneming / Dew point temperature (in 0.1 degrees Celsius) at 1.50 m at the time of observation
+SQ        = Duur van de zonneschijn (in 0.1 uren) per uurvak, berekend uit globale straling  (-1 for <0.05 uur) / Sunshine duration (in 0.1 hour) during the hourly division, calculated from global radiation (-1 for <0.05 hour)
+Q         = Globale straling (in J/cm2) per uurvak / Global radiation (in J/cm2) during the hourly division
+DR        = Duur van de neerslag (in 0.1 uur) per uurvak / Precipitation duration (in 0.1 hour) during the hourly division
+RH        = Uursom van de neerslag (in 0.1 mm) (-1 voor <0.05 mm) / Hourly precipitation amount (in 0.1 mm) (-1 for <0.05 mm)
+P         = Luchtdruk (in 0.1 hPa) herleid naar zeeniveau, tijdens de waarneming / Air pressure (in 0.1 hPa) reduced to mean sea level, at the time of observation
+VV        = Horizontaal zicht tijdens de waarneming (0=minder dan 100m, 1=100-200m, 2=200-300m,..., 49=4900-5000m, 50=5-6km, 56=6-7km, 57=7-8km, ..., 79=29-30km, 80=30-35km, 81=35-40km,..., 89=meer dan 70km) / Horizontal visibility at the time of observation (0=less than 100m, 1=100-200m, 2=200-300m,..., 49=4900-5000m, 50=5-6km, 56=6-7km, 57=7-8km, ..., 79=29-30km, 80=30-35km, 81=35-40km,..., 89=more than 70km)
+N         = Bewolking (bedekkingsgraad van de bovenlucht in achtsten), tijdens de waarneming (9=bovenlucht onzichtbaar) / Cloud cover (in octants), at the time of observation (9=sky invisible)
+U         = Relatieve vochtigheid (in procenten) op 1.50 m hoogte tijdens de waarneming / Relative atmospheric humidity (in percents) at 1.50 m at the time of observation
+WW        = Weercode (00-99), visueel(WW) of automatisch(WaWa) waargenomen, voor het actuele weer of het weer in het afgelopen uur. Zie https://cdn.knmi.nl/knmi/pdf/bibliotheek/scholierenpdf/weercodes_Nederland.pdf / Present weather code (00-99), description for the hourly division.
+IX        = Weercode indicator voor de wijze van waarnemen op een bemand of automatisch station (1=bemand gebruikmakend van code uit visuele waarnemingen, 2,3=bemand en weggelaten (geen belangrijk weersverschijnsel, geen gegevens), 4=automatisch en opgenomen (gebruikmakend van code uit visuele waarnemingen), 5,6=automatisch en weggelaten (geen belangrijk weersverschijnsel, geen gegevens), 7=automatisch gebruikmakend van code uit automatische waarnemingen) / Indicator present weather code (1=manned and recorded (using code from visual observations), 2,3=manned and omitted (no significant weather phenomenon to report, not available), 4=automatically recorded (using code from visual observations), 5,6=automatically omitted (no significant weather phenomenon to report, not available), 7=automatically set (using code from automated observations)
+M         = Mist 0=niet voorgekomen, 1=wel voorgekomen in het voorgaande uur en/of tijdens de waarneming / Fog 0=no occurrence, 1=occurred during the preceding hour and/or at the time of observation
+R         = Regen 0=niet voorgekomen, 1=wel voorgekomen in het voorgaande uur en/of tijdens de waarneming / Rainfall 0=no occurrence, 1=occurred duringthe preceding hour and/or at the time of observation
+S         = Sneeuw 0=niet voorgekomen, 1=wel voorgekomen in het voorgaande uur en/of tijdens de waarneming / Snow 0=no occurrence, 1=occurred during the preceding hour and/or at the time of observation
+O         = Onweer 0=niet voorgekomen, 1=wel voorgekomen in het voorgaande uur en/of tijdens de waarneming / Thunder  0=no occurrence, 1=occurred during the preceding hour and/or at the time of observation
+Y         = IJsvorming 0=niet voorgekomen, 1=wel voorgekomen in het voorgaande uur en/of tijdens de waarneming / Ice formation 0=no occurrence, 1=occurred during the preceding hour and/or at the time of observation
+
+# STN,YYYYMMDD,   HH,   DD,   FH,   FF,   FX,    T, T10N,   TD,   SQ,    Q,   DR,   RH,    P,   VV,    N,    U,   WW,   IX,    M,    R,    S,    O,    Y
+
+  330,20260627,    1,  230,   30,   40,   60,  211,     ,  167,    0,    0,    0,    0,10161,     ,     ,   75,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    2,  240,   30,   30,   50,  205,     ,  175,    0,    0,    0,    0,10162,     ,     ,   83,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    3,  280,   50,   60,   70,  204,     ,  174,    0,    0,    0,    0,10165,     ,     ,   82,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    4,  310,   30,   20,   70,  189,     ,  171,    0,    2,    0,    0,10163,     ,     ,   89,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    5,    0,   10,    0,   20,  213,     ,  175,    8,   31,    0,    0,10164,     ,     ,   79,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    6,  280,   30,   80,  130,  218,  174,  181,    6,   57,    0,    0,10179,     ,     ,   79,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    7,  350,   40,   30,   90,  230,     ,  170,    9,  130,    0,    0,10176,     ,     ,   68,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    8,  360,   30,   30,   50,  213,     ,  174,    0,   63,    0,    0,10179,     ,     ,   78,     ,     ,     ,     ,     ,     ,     
+  330,20260627,    9,   20,   20,   20,   40,  233,     ,  186,    0,   73,    0,    0,10181,     ,     ,   75,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   10,   30,   40,   20,  120,  230,     ,  205,    1,   53,    5,    2,10176,     ,     ,   85,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   11,  350,   30,   30,   40,  221,     ,  196,    1,   76,    5,    1,10175,     ,     ,   85,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   12,   40,   40,   60,   80,  223,  213,  190,    0,   18,    1,    7,10162,     ,     ,   81,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   13,  340,   50,   50,   90,  217,     ,  191,    0,   46,    3,    2,10168,     ,     ,   84,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   14,   40,   20,   30,   70,  228,     ,  208,    1,   62,    2,   18,10166,     ,     ,   88,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   15,   10,   40,   40,   80,  233,     ,  198,    4,  163,    0,    0,10168,     ,     ,   80,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   16,   40,   50,   60,   70,  242,     ,  186,    3,   80,    0,    0,10157,     ,     ,   70,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   17,   10,   50,   60,   70,  228,     ,  191,    7,  106,    0,    0,10158,     ,     ,   79,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   18,   30,   70,   60,   80,  223,  216,  183,    6,   67,    0,    0,10160,     ,     ,   78,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   19,   30,   60,   60,   70,  216,     ,  183,    3,   27,    0,    0,10157,     ,     ,   81,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   20,   10,   60,   50,   70,  209,     ,  183,    0,    7,    0,    0,10150,     ,     ,   85,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   21,   20,   40,   50,   60,  208,     ,  182,    0,    1,    0,    0,10146,     ,     ,   84,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   22,   70,   40,   40,   70,  226,     ,  177,    0,    0,    0,    0,10145,     ,     ,   73,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   23,  330,   30,   30,   50,  215,     ,  188,    0,    0,    0,    0,10147,     ,     ,   84,     ,     ,     ,     ,     ,     ,     
+  330,20260627,   24,  330,   30,   30,   40,  208,  201,  189,    0,    0,    0,    0,10137,     ,     ,   88,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    1,  310,   20,   20,   50,  207,     ,  187,    0,    0,    0,    0,10148,     ,     ,   88,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    2,  360,   20,   20,   40,  201,     ,  189,    0,    0,    7,    3,10140,     ,     ,   93,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    3,  260,   10,   10,   40,  200,     ,  192,    0,    0,    0,    0,10142,     ,     ,   95,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    4,  150,   20,   20,   30,  201,     ,  191,    0,    0,    0,    0,10143,     ,     ,   94,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    5,  210,   40,   30,   50,  206,     ,  188,    0,   12,    0,    0,10150,     ,     ,   89,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    6,  220,   40,   40,   60,  225,  185,  196,    8,   69,    0,    0,10157,     ,     ,   84,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    7,  220,   50,   50,   70,  238,     ,  192,   10,  127,    0,    0,10163,     ,     ,   75,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    8,  240,   50,   70,  100,  242,     ,  179,    9,  168,    0,    0,10172,     ,     ,   68,     ,     ,     ,     ,     ,     ,     
+  330,20260628,    9,  230,   70,   70,   90,  237,     ,  178,    9,  215,    0,    0,10179,     ,     ,   69,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   10,  240,   70,   60,   90,  239,     ,  177,    9,  266,    0,    0,10184,     ,     ,   68,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   11,  240,   70,   70,   90,  239,     ,  161,    8,  276,    0,    0,10190,     ,     ,   62,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   12,  240,   60,   60,   90,  239,  227,  160,    0,  164,    0,    0,10193,     ,     ,   61,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   13,  220,   60,   70,   90,  244,     ,  156,    1,  179,    0,    0,10196,     ,     ,   58,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   14,  240,   70,   70,  120,  229,     ,  165,    1,  135,    0,    0,10198,     ,     ,   67,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   15,  240,  100,  100,  150,  237,     ,  141,    9,  250,    0,    0,10199,     ,     ,   54,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   16,  240,  100,  100,  150,  239,     ,  145,   10,  221,    0,    0,10199,     ,     ,   55,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   17,  230,   90,  100,  130,  229,     ,  146,   10,  167,    0,    0,10202,     ,     ,   59,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   18,  230,   90,   90,  160,  222,  228,  144,   10,  109,    0,    0,10206,     ,     ,   61,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   19,  230,   90,   90,  150,  212,     ,  137,   10,   55,    0,    0,10207,     ,     ,   62,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   20,  220,   70,   80,  120,  204,     ,  138,    5,   13,    0,    0,10213,     ,     ,   65,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   21,  220,   70,   60,  110,  202,     ,  143,    0,    0,    0,    0,10214,     ,     ,   68,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   22,  220,   60,   50,   90,  203,     ,  143,    0,    0,    0,    0,10213,     ,     ,   68,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   23,  230,   60,   70,   90,  199,     ,  145,    0,    0,    0,    0,10215,     ,     ,   70,     ,     ,     ,     ,     ,     ,     
+  330,20260628,   24,  230,   70,   70,  100,  191,  183,  137,    0,    0,    0,    0,10218,     ,     ,   70,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    1,  240,   80,   70,  120,  185,     ,  141,    0,    0,    0,    0,10219,     ,     ,   75,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    2,  240,   60,   70,  100,  183,     ,  145,    0,    0,    0,    0,10222,     ,     ,   78,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    3,  270,   60,   70,   90,  185,     ,  138,    0,    0,    0,    0,10223,     ,     ,   74,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    4,  300,   80,   80,  100,  181,     ,  139,    0,    1,    0,    0,10228,     ,     ,   76,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    5,  310,   80,   80,  100,  181,     ,  136,    5,   22,    0,    0,10233,     ,     ,   74,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    6,  300,   70,   70,  100,  186,  169,  144,   10,   81,    0,    0,10237,     ,     ,   76,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    7,  310,   70,   60,   80,  190,     ,  134,   10,  136,    0,    0,10247,     ,     ,   70,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    8,  320,   80,   80,  100,  195,     ,  130,   10,  191,    0,    0,10250,     ,     ,   66,     ,     ,     ,     ,     ,     ,     
+  330,20260629,    9,  330,   80,   70,  100,  199,     ,  129,   10,  230,    0,    0,10255,     ,     ,   64,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   10,  320,   70,   70,   90,  200,     ,  121,    9,  275,    0,    0,10261,     ,     ,   60,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   11,  320,   60,   50,   80,  208,     ,  125,   10,  315,    0,    0,10264,     ,     ,   58,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   12,  330,   50,   50,   60,  204,  199,  128,   10,  325,    0,    0,10266,     ,     ,   61,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   13,  330,   40,   40,   60,  201,     ,  116,   10,  324,    0,    0,10265,     ,     ,   57,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   14,  330,   40,   40,   60,  201,     ,  112,   10,  306,    0,    0,10265,     ,     ,   56,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   15,  310,   50,   40,   60,  205,     ,  125,   10,  270,    0,    0,10266,     ,     ,   60,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   16,  320,   40,   40,   60,  200,     ,  131,    9,  185,    0,    0,10264,     ,     ,   64,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   17,  320,   40,   40,   50,  187,     ,  121,    9,  149,    0,    0,10265,     ,     ,   65,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   18,  350,   40,   40,   50,  191,  198,  114,    9,   97,    0,    0,10263,     ,     ,   60,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   19,   30,   30,   30,   40,  182,     ,  101,   10,   57,    0,    0,10262,     ,     ,   59,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   20,   20,   30,   40,   50,  163,     ,   99,    5,   12,    0,    0,10261,     ,     ,   66,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   21,   20,   40,   40,   50,  158,     ,  100,    0,    0,    0,    0,10264,     ,     ,   68,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   22,   60,   30,   30,   50,  156,     ,  104,    0,    0,    0,    0,10264,     ,     ,   71,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   23,   70,   30,   20,   40,  144,     ,  105,    0,    0,    0,    0,10261,     ,     ,   77,     ,     ,     ,     ,     ,     ,     
+  330,20260629,   24,   70,   20,   30,   30,  139,   69,  105,    0,    0,    0,    0,10259,     ,     ,   80,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    1,   60,   20,   20,   30,  137,     ,  104,    0,    0,    0,    0,10254,     ,     ,   80,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    2,   80,   20,   20,   30,  133,     ,  102,    0,    0,    0,    0,10249,     ,     ,   81,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    3,   60,   20,   20,   30,  137,     ,  107,    0,    0,    0,    0,10246,     ,     ,   82,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    4,   90,   20,   20,   40,  137,     ,  111,    0,    2,    0,    0,10246,     ,     ,   83,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    5,   80,   20,   20,   20,  147,     ,  115,    3,   20,    0,    0,10247,     ,     ,   81,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    6,   80,   20,   20,   20,  175,   64,  122,    4,   54,    0,    0,10246,     ,     ,   71,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    7,   40,   20,   20,   30,  186,     ,  116,    3,   76,    0,    0,10243,     ,     ,   63,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    8,   50,   20,   30,   40,  191,     ,  113,    0,   83,    0,    0,10237,     ,     ,   60,     ,     ,     ,     ,     ,     ,     
+  330,20260630,    9,  140,   20,   10,   50,  209,     ,  119,    2,  128,    0,    0,10238,     ,     ,   56,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   10,  220,   20,   20,   40,  212,     ,  117,    1,  167,    0,    0,10238,     ,     ,   54,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   11,  220,   30,   50,   60,  214,     ,  119,    0,  138,    0,    0,10239,     ,     ,   54,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   12,  230,   40,   30,   60,  204,  171,  123,    0,   93,    0,    0,10234,     ,     ,   59,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   13,  210,   40,   40,   60,  197,     ,  134,    0,   51,    0,    0,10232,     ,     ,   66,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   14,  270,   40,   40,   60,  197,     ,  136,    0,   83,    0,    0,10221,     ,     ,   68,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   15,  290,   30,   50,   70,  207,     ,  137,    3,  127,    0,    0,10223,     ,     ,   64,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   16,  280,   40,   40,   70,  194,     ,  140,    1,  117,    0,    0,10220,     ,     ,   71,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   17,  270,   30,   40,   50,  188,     ,  131,    0,   51,    0,    0,10219,     ,     ,   69,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   18,  990,   20,   10,   50,  183,  190,  137,    0,   45,    0,    0,10214,     ,     ,   74,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   19,  260,   20,   30,   40,  183,     ,  137,    3,   27,    0,    0,10215,     ,     ,   74,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   20,  240,   30,   30,   50,  171,     ,  131,    5,   11,    0,    0,10215,     ,     ,   77,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   21,  230,   20,   20,   50,  162,     ,  127,    0,    0,    0,    0,10217,     ,     ,   79,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   22,  210,   20,   20,   30,  157,     ,  129,    0,    0,    0,    0,10216,     ,     ,   83,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   23,  220,   20,   20,   40,  154,     ,  124,    0,    0,    0,    0,10216,     ,     ,   82,     ,     ,     ,     ,     ,     ,     
+  330,20260630,   24,  250,   30,   40,   60,  157,   95,  131,    0,    0,    0,    0,10213,     ,     ,   84,     ,     ,     ,     ,     ,     ,     
