@@ -56,7 +56,13 @@ def get_json(
 
     client = _client(client)
     for attempt in range(len(BACKOFF_S) + 1):
-        resp = _spaced_get(client, url, sleep)
+        try:
+            resp = _spaced_get(client, url, sleep)
+        except httpx.TransportError:  # connection dropped or timed out mid-transfer
+            if attempt == len(BACKOFF_S):
+                raise
+            sleep(BACKOFF_S[attempt])
+            continue
         retryable = resp.status_code == 429 or resp.status_code >= 500
         if not retryable:
             resp.raise_for_status()

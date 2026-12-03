@@ -88,7 +88,7 @@ The buyer has a flat 3&nbsp;MW load (26,280&nbsp;MWh a year), similar to a data 
 
 Whatever the contract does not cover, the buyer buys at the day-ahead price; any surplus it sells at that same price, negative prices included. The **break-even premium** is the premium that makes both deals cost the same over the delivery year. It splits into a **shape** part, the baseload price minus the wind's capture price (independent of K), and a **volume** part, from the wind year delivering more or less than P50.
 
-## A windy weekend in June 2026
+## Two days in June 2026
 
 ```js
 const epDays = "28–29 June 2026, quarter-hours, Amsterdam time";
@@ -141,7 +141,7 @@ const epPeak = d3.greatest(episode, (d) => d.price);
 const epWhen = (d) => d.t.toLocaleString("en", {weekday: "long", hour: "2-digit", minute: "2-digit", hour12: false});
 ```
 
-Over these two days the PPA buyer bought ${epBought.mwh.toFixed(0)}&nbsp;MWh at an average ${eur(epBought.price, 0)}/MWh when the wind fell short, and sold ${epSold.mwh.toFixed(0)}&nbsp;MWh of surplus at ${eur(epSold.price, 0)}/MWh when it blew. The worst moment came as the wind died away on ${epWhen(epPeak)}, when the price reached ${eur(epPeak.price, 0)}/MWh. Wind tends to be short when power is dear and long when it is cheap; that pattern, repeated over a year, is the shape premium. The block buyer met the same load with no spot position at all. This weekend is the base-case deal; the original two-day pilot used the whole 10&nbsp;MW park and is footnoted under Assumptions.
+Over these two days the PPA buyer bought ${epBought.mwh.toFixed(0)}&nbsp;MWh at an average ${eur(epBought.price, 0)}/MWh when the wind fell short, and sold ${epSold.mwh.toFixed(0)}&nbsp;MWh of surplus at ${eur(epSold.price, 0)}/MWh when it blew. The worst moment came as the wind died away on ${epWhen(epPeak)}, when the price reached ${eur(epPeak.price, 0)}/MWh. Wind tends to be short when power is dear and long when it is cheap; that pattern, repeated over a year, is the shape premium. The block buyer met the same load with no spot position at all. These two days use the base-case deal; the original two-day pilot used the whole 10&nbsp;MW park and is footnoted under Assumptions.
 
 ## Monthly cost in 2025-26
 
@@ -176,7 +176,7 @@ display(Plot.plot({
 const sdRows = yearly.map((d) => ({year: d.year, value: 100 * d.shape_discount}));
 const yearDomain = yearly.map((d) => d.year);
 display(Plot.plot({
-  title: "Wind's shape discount has held near 15% since 2022-23",
+  title: `Wind's shape discount has held at ${pct(sdLo)}–${pct(sdHi)} of baseload for five years`,
   subtitle: "Shape premium as % of the time-weighted baseload, modelled park, Oct–Sep delivery years",
   width, height: 240, marginLeft: 50,
   x: {domain: yearDomain, label: null, tickRotate: width < 640 ? -45 : 0},
@@ -202,12 +202,12 @@ display(Plot.plot({
 }));
 ```
 
-Negative prices went from none to ${Math.round(summary.neg_hours_2025)} hour-equivalents a year. The shape discount rose with them until 2022-23 and has stayed between ${pct(sdLo)} and ${pct(sdHi)} since. Price levels moved far more: the baseload ran from ${eur(d3.min(yearly, (d) => d.baseload), 0)} to ${eur(d3.max(yearly, (d) => d.baseload), 0)}/MWh. That is why the discount, not the euro premium, is the number that carries over to a new deal.
+Negative prices were absent until 2018-19, reached ${Math.round(d3.max(yearly, (d) => d.neg_hours))} hour-equivalents at their peak in ${d3.greatest(yearly, (d) => d.neg_hours).year}, and stood at ${Math.round(summary.neg_hours_2025)} in ${DETAIL}. The shape discount rose with them and has stayed between ${pct(sdLo)} and ${pct(sdHi)} over the last five years, without a clear trend. Price levels moved far more: the baseload ran from ${eur(d3.min(yearly, (d) => d.baseload), 0)} to ${eur(d3.max(yearly, (d) => d.baseload), 0)}/MWh. That is why the discount, not the euro premium, is the number that carries over to a new deal.
 
 <div class="table-wrap">
 <table>
-<thead><tr><th>Year</th><th>Baseload €/MWh</th><th>Capture rate</th><th>Shape €/MWh</th><th>Volume €/MWh</th><th>Premium €/MWh</th><th>Negative hours</th></tr></thead>
-<tbody>${yearly.map((d) => html`<tr><td>${d.year}</td><td>${d.baseload.toFixed(1)}</td><td>${pct(d.capture_rate, 1)}</td><td>${d.shape.toFixed(2)}</td><td>${d.volume.toFixed(2)}</td><td><b>${d.premium.toFixed(2)}</b></td><td>${Math.round(d.neg_hours)}</td></tr>`)}</tbody>
+<thead><tr><th>Year</th><th>Baseload €/MWh</th><th>Capture rate</th><th>Shape €/MWh</th><th>Volume €/MWh</th><th>Premium €/MWh</th><th>Negative hours</th><th>Filled wind hours</th></tr></thead>
+<tbody>${yearly.map((d) => html`<tr><td>${d.year}</td><td>${d.baseload.toFixed(1)}</td><td>${pct(d.capture_rate, 1)}</td><td>${d.shape.toFixed(2)}</td><td>${d.volume.toFixed(2)}</td><td><b>${d.premium.toFixed(2)}</b></td><td>${Math.round(d.neg_hours)}</td><td>${Math.round(d.filled_hours)}</td></tr>`)}</tbody>
 </table>
 </div>
 
@@ -307,7 +307,7 @@ const year = view(yearIn);
 ```js
 const inputs = view(Inputs.form({
   profile: Inputs.radio(new Map([["Flat 3 MW", "flat"], ["Day peak (4 MW 08–20h, 2 MW otherwise)", "day_peak"]]), {label: "Load profile", value: "flat"}),
-  coverage: Inputs.range([0.5, sim.years[year].max_coverage], {label: "Coverage of load (1 = 100%)", step: 0.05, value: 1}),
+  coverage: Inputs.range([0.5, 1.5], {label: "Coverage of load (1 = 100%)", step: 0.05, value: 1}),
   k: Inputs.range([0, 200], {label: "Reference strike K, €/MWh", step: 1, value: sim.k_ref}),
   quote: Inputs.range([0, 60], {label: "Quoted block premium, €/MWh", step: 0.5, value: 15}),
   clause: Inputs.toggle({label: "Negative-price clause", value: false}),
@@ -352,19 +352,19 @@ const r = simulate(sim, {...inputs, year});
 </table>
 </div>
 
-<p class="muted small">Why the load profile does not move the premium: both structures settle the same load at the same day-ahead price, so the load cancels out of the cost difference. Switching to the day-peak profile changes the MWh traded at spot, the total cost and the hourly match, but not the break-even. Coverage is capped in each year so that the buyer never takes more than the whole park; the largest allowed step for ${year} is ${pct(sim.years[year].max_coverage)}.</p>
+<p class="muted small">Why the load profile does not move the premium: both structures settle the same load at the same day-ahead price, so the load cancels out of the cost difference. Switching to the day-peak profile changes the MWh traded at spot, the total cost and the hourly match, but not the break-even. Coverage is capped in each year so that the buyer never takes more than the whole park; the largest allowed step for ${year} is ${pct(sim.years[year].max_coverage)}${r.coverage < inputs.coverage ? `, so ${pct(inputs.coverage)} is priced as ${pct(r.coverage)}` : ""}.</p>
 
 ## Assumptions
 
 Observed data: NL day-ahead prices, KNMI hourly wind at Hoek van Holland, and the Dutch wind fleet's output (for the check only). Everything else is **modelled** or **hypothetical**:
 
 - **Park (modelled).** 10&nbsp;MW, hub-height wind = 1.4 × the station's hourly mean wind speed (`FH`), output rising with the cube of wind speed from 3 to 12&nbsp;m/s and zero from 25&nbsp;m/s. This is a transparent approximation, not a turbine model. Hourly output is repeated over quarter-hours from October 2025.
-- **Gap filling (modelled).** Missing station-330 hours are filled from station 215 Voorschoten (from 2014) or 344 Rotterdam (before) by a linear fit over the hours both report. ${summary.filled_hours_2025} hours in ${DETAIL} and 30 in 2023-24 are filled, and the charts mark them.
+- **Gap filling (modelled).** Missing station-330 hours are filled from station 215 Voorschoten (from 2014) or 344 Rotterdam (before) by a linear fit over the hours both report. ${yearly.filter((d) => d.filled_hours > 0).map((d) => `${Math.round(d.filled_hours)} hours in ${d.year}`).join(" and ")} are filled. The yearly table and the monthly chart mark them, and the ${DETAIL} premium is also reported without the affected days.
 - **Load (hypothetical).** Flat 3&nbsp;MW; the day-peak alternative keeps the same daily energy.
 - **Contract (hypothetical).** Reference strike K = €${summary.k_ref}/MWh, the same nominal value in every year. The shape premium does not depend on K; the volume premium does. The PPA share is fixed ex ante from a ten-year P50.
 - **Settlement.** Shortfalls are bought and surpluses sold at the day-ahead price, negative prices included. Intraday and imbalance costs are not simulated: that would need historical wind forecasts. The balancing fee b (€${summary.b_ref}/MWh) stands in for them, and the GO cost g (€${summary.g_ref}/MWh) makes the block's renewable claim equal to the PPA's. Both are illustrative, not quotes.
 - **Out of scope.** Grid tariffs, supply fees, credit risk, forward curves, price forecasts and price scenarios. Eleven delivery years are shown one by one, with ranges, rather than as a probability distribution.
-- **Pilot footnote.** The original two-day pilot priced 28–29 June 2026 with the whole 10&nbsp;MW park and a block equal to that weekend's realised mean output. It gives ${eur(summary.pilot.premium)}/MWh, and the test suite still reproduces it. The base case differs because it sizes the share to load on a ten-year P50 and prices a whole year.
+- **Pilot footnote.** The original two-day pilot priced 28–29 June 2026 with the whole 10&nbsp;MW park and a block equal to the realised mean output over those two days. It gives ${eur(summary.pilot.premium)}/MWh, and the test suite still reproduces it. The base case differs because it sizes the share to load on a ten-year P50 and prices a whole year.
 
 ## Sources and licences
 

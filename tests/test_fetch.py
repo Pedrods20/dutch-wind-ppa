@@ -103,3 +103,19 @@ def test_get_bytes_caches_and_reports_missing(tmp_path):
     assert get_bytes("https://k.test/missing.zip", "m.zip", client, raw=tmp_path) is None
     assert not (tmp_path / "m.zip").exists()
     assert get_bytes("https://k.test/absent.zip", "b.zip", client, raw=tmp_path) is None
+
+
+def test_dropped_connection_is_retried(tmp_path):
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        if len(calls) == 1:
+            raise httpx.RemoteProtocolError("peer closed connection mid-body", request=request)
+        return httpx.Response(200, json={"price": [7]})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    out = get_json(
+        "https://e.test/p", "x.json", must_have_price, client, raw=tmp_path, sleep=lambda s: None
+    )
+    assert out == {"price": [7]} and len(calls) == 2
