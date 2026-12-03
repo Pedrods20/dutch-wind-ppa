@@ -44,7 +44,9 @@ export function simulate(sim, {year, profile = "flat", coverage = 1, k, quote = 
   const volume = premium - shape;
   const allIn = premium + (b * vPpa) / vBlock - g;
   const uplift = (k * (S.W - S.Wpos) - (S.PW - S.PWpos)) / S.Wpos;
-  const shapeDiscount = shape / baseload;
+  // The park's discount to baseload: 1 − capture rate on all its output. It is
+  // a property of the wind profile, so the clause (a contract term) leaves it alone.
+  const shapeDiscount = 1 - S.PW / S.W / baseload;
 
   // What the buyer pays for each deal: the PPA with its balancing fee, the block
   // at K + quote with GOs bought separately.

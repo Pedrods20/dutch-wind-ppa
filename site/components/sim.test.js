@@ -79,3 +79,11 @@ test("block premium at forward is shape discount times F", () => {
   const r = simulate(sim, {...BASE, year: "2025-26", forward: 90});
   close(r.blockPremiumAtForward, r.shapeDiscount * 90, 1e-12);
 });
+
+test("shape discount describes the park and does not change with the clause", () => {
+  for (const row of yearly) {
+    const on = simulate(sim, {...BASE, year: row.year, clause: true});
+    close(on.shapeDiscount, row.shape_discount);
+    close(on.blockPremiumAtForward, row.shape_discount * BASE.forward, 1e-4); // CSV keeps 6 dp
+  }
+});

@@ -72,9 +72,9 @@ const rng = ([lo, hi], f) => `${f(lo)}–${f(hi)}`;
 <div class="card terms">
   <h2>Indicative terms (hypothetical buyer, ${pct(inputs.coverage)} of annual load) · follows the simulator inputs below</h2>
   <ul>
-    <li>Accept a flat block at up to <b>${eur(termsNow.premium)}/MWh</b> above a €${inputs.k} wind strike, energy only (${RECENT[0]} to ${RECENT.at(-1)}: ${rng(span("premium"), eur)}). All-in, with a €${inputs.b} balancing fee on the PPA and €${inputs.g} GOs on the block: <b>${eur(termsNow.allIn)}/MWh</b>.</li>
+    <li>Accept a flat block at up to <b>${eur(termsNow.premium)}/MWh</b> above a €${inputs.k} wind strike${inputs.clause ? " with the clause" : ""}, energy only (${RECENT[0]} to ${RECENT.at(-1)}: ${rng(span("premium"), eur)}). All-in, with a €${inputs.b} balancing fee on the PPA and €${inputs.g} GOs on the block: <b>${eur(termsNow.allIn)}/MWh</b> (${rng(span("allIn"), eur)}).</li>
     <li>Or take the pay-as-produced PPA with a negative-price clause and accept a strike uplift of up to <b>${eur(termsNow.uplift)}/MWh</b> (${rng(span("uplift"), eur)}).</li>
-    <li>As a shape discount: a block premium of about <b>${pct(termsNow.shapeDiscount, 1)}</b> of the forward baseload, or <b>${eur(termsNow.blockPremiumAtForward)}/MWh</b> at F = ${eur(inputs.forward, 0)}.</li>
+    <li>As a shape discount: a block premium of about <b>${pct(termsNow.shapeDiscount, 1)}</b> of the forward baseload (${rng(span("shapeDiscount"), (v) => pct(v, 1))}), or <b>${eur(termsNow.blockPremiumAtForward)}/MWh</b> at F = ${eur(inputs.forward, 0)}.</li>
   </ul>
   <p class="muted small">Modelled from observed prices and wind. The fee, GO cost and forward baseload are illustrative assumptions, not market quotes.</p>
 </div>
@@ -247,7 +247,7 @@ const matchRows = yearly.flatMap((d) => [
   {year: d.year, kind: "Hourly match", value: 100 * d.hourly_match}
 ]);
 display(Plot.plot({
-  title: "Sized to 100% of load, the PPA meets about two-thirds of it hour by hour",
+  title: `Sized to 100% of load, the PPA meets ${pct(d3.min(yearly, (d) => d.hourly_match))}–${pct(d3.max(yearly, (d) => d.hourly_match))} of it hour by hour`,
   subtitle: "Wind PPA energy as % of load: over the whole year (realised, against an expected 100%) and capped hour by hour",
   width, height: 240, marginLeft: 50,
   x: {domain: yearDomain, label: null, tickRotate: width < 640 ? -45 : 0},
@@ -270,7 +270,7 @@ Under the clause the PPA delivers and invoices nothing in any interval with a pr
 ```js
 display(Plot.plot({
   title: "What the clause is worth in strike",
-  subtitle: "Maximum strike uplift the buyer can accept for a negative-price clause, €/MWh, at K = €60",
+  subtitle: `Maximum strike uplift the buyer can accept for a negative-price clause, €/MWh, at K = €${summary.k_ref}`,
   width, height: 220, marginLeft: 50,
   x: {domain: yearDomain, label: null, tickRotate: width < 640 ? -45 : 0},
   y: {label: "€/MWh", grid: true},
@@ -360,7 +360,7 @@ Observed data: NL day-ahead prices, KNMI hourly wind at Hoek van Holland, and th
 
 - **Park (modelled).** 10&nbsp;MW, hub-height wind = 1.4 × the station's hourly mean wind speed (`FH`), output rising with the cube of wind speed from 3 to 12&nbsp;m/s and zero from 25&nbsp;m/s. This is a transparent approximation, not a turbine model. Hourly output is repeated over quarter-hours from October 2025.
 - **Gap filling (modelled).** Missing station-330 hours are filled from station 215 Voorschoten (from 2014) or 344 Rotterdam (before) by a linear fit over the hours both report. ${yearly.filter((d) => d.filled_hours > 0).map((d) => `${Math.round(d.filled_hours)} hours in ${d.year}`).join(" and ")} are filled. The yearly table and the monthly chart mark them, and the ${DETAIL} premium is also reported without the affected days.
-- **Load (hypothetical).** Flat 3&nbsp;MW; the day-peak alternative keeps the same daily energy.
+- **Load (hypothetical).** Flat 3&nbsp;MW; the day-peak alternative (4&nbsp;MW from 08:00 to 20:00, 2&nbsp;MW otherwise) has the same energy over the year. Its daily energy matches too, except on the two clock-change days (±1&nbsp;MWh).
 - **Contract (hypothetical).** Reference strike K = €${summary.k_ref}/MWh, the same nominal value in every year. The shape premium does not depend on K; the volume premium does. The PPA share is fixed ex ante from a ten-year P50.
 - **Settlement.** Shortfalls are bought and surpluses sold at the day-ahead price, negative prices included. Intraday and imbalance costs are not simulated: that would need historical wind forecasts. The balancing fee b (€${summary.b_ref}/MWh) stands in for them, and the GO cost g (€${summary.g_ref}/MWh) makes the block's renewable claim equal to the PPA's. Both are illustrative, not quotes.
 - **Out of scope.** Grid tariffs, supply fees, credit risk, forward curves, price forecasts and price scenarios. Eleven delivery years are shown one by one, with ranges, rather than as a probability distribution.
