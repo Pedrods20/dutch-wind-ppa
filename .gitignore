@@ -26,3 +26,6 @@ site/.observablehq/cache/
 # Raw API downloads are cached locally, never committed.
 data/raw/
 .superpowers/
+
+# Internal planning notes stay local.
+docs/superpowers/

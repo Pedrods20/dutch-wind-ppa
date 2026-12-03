@@ -95,7 +95,7 @@ src/dutch_ppa/   settle (maths), fetch, prices, wind, load, years, fleet, export
 tests/           pytest suite with offline fixtures, incl. the two-day pilot (€15.78/MWh)
 data/            SOURCES.md, processed/ (committed), raw/ (cache, git-ignored)
 site/            Observable Framework page and the simulator module (sim.js + parity test)
-docs/            original pilot script and design notes
+docs/            the original two-day pilot script
 ```
 
 Companion project: [German Power Market Research](https://github.com/Pedrods20/german-power-research).
