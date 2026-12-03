@@ -1,0 +1,10 @@
+# Normalise line endings so a Windows workstation and a Linux CI runner agree.
+* text=auto eol=lf
+
+*.png binary
+*.zip binary
+
+# Generated, and noisy in review.
+package-lock.json linguist-generated=true -diff
+data/processed/** linguist-generated=true
+site/data/** linguist-generated=true

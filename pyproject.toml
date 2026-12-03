@@ -1,0 +1,45 @@
+[project]
+name = "dutch-wind-ppa"
+version = "0.1.0"
+description = "Dutch wind PPA pricing lab: break-even flat-block premium against a pay-as-produced wind PPA, 2015-16 to 2025-26."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pedro Cabral" }]
+keywords = ["electricity", "power-markets", "ppa", "wind", "netherlands", "energy-charts", "knmi"]
+
+dependencies = [
+    "httpx>=0.27",
+    "polars>=1.0",
+    "numpy>=1.26",
+    # zoneinfo has no tz database to read on Windows; tzdata makes
+    # Europe/Amsterdam handling identical on every platform.
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dutch_ppa"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning"]
