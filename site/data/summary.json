@@ -1,0 +1,78 @@
+{
+ "detail_year": "2025-26",
+ "k_ref": 60.0,
+ "b_ref": 3.0,
+ "g_ref": 1.0,
+ "load_mw": 3.0,
+ "premium_2025": 16.38418978,
+ "shape_2025": 15.195056769,
+ "volume_2025": 1.18913301,
+ "all_in_2025": 18.256010157,
+ "baseload_2025": 103.026305936,
+ "capture_rate_2025": 0.852512845,
+ "shape_discount_2025": 0.147487155,
+ "uplift_2025": 5.221354842,
+ "premium_clause_2025": 11.724161494,
+ "hourly_match_2025": 0.631403271,
+ "annual_match_2025": 0.957273459,
+ "p50_2025": 5.036234789,
+ "s_2025": 0.59568311,
+ "filled_hours_2025": 498.0,
+ "neg_hours_2025": 436.25,
+ "sensitivity_premium_2025": 16.083599016,
+ "sensitivity_shape_2025": 15.192640677,
+ "sensitivity_days_dropped": 22,
+ "recent_years": [
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26"
+ ],
+ "shape_discount_range_5y": [
+  0.131250533,
+  0.149774593
+ ],
+ "premium_range_5y": [
+  9.680419352,
+  45.344922983
+ ],
+ "uplift_range_5y": [
+  1.494170751,
+  7.038259186
+ ],
+ "hourly_match_range_5y": [
+  0.60110517,
+  0.673918934
+ ],
+ "calibration_years": 10,
+ "fleet_enabled": true,
+ "fleet_source": "Actual Dutch wind generation (onshore + offshore): Energy-Charts.info (Fraunhofer ISE), based on ENTSO-E Transparency Platform data, CC BY 4.0.",
+ "retrieved": "2026-12-03",
+ "top_months": [
+  {
+   "structure": "ppa",
+   "month": 8,
+   "spot_eur": 89753.685377665,
+   "total_eur": 192737.811601732
+  },
+  {
+   "structure": "ppa",
+   "month": 9,
+   "spot_eur": 84800.804589292,
+   "total_eur": 200097.44854659
+  },
+  {
+   "structure": "ppa",
+   "month": 6,
+   "spot_eur": 75682.267767665,
+   "total_eur": 189446.341582249
+  }
+ ],
+ "pilot": {
+  "volume": 183.332486772,
+  "cost_ppa": 9382.469999353,
+  "cost_block": 6488.633838999,
+  "premium": 15.784633762
+ }
+}
