@@ -91,14 +91,15 @@ def test_gives_up_after_backoff_schedule(tmp_path):
 
 def test_get_bytes_caches_and_reports_missing(tmp_path):
     def handler(request):
-        return (
-            httpx.Response(404)
-            if "missing" in str(request.url)
-            else httpx.Response(200, content=b"PK")
-        )
+        if "missing" in str(request.url):
+            return httpx.Response(404)
+        if "absent" in str(request.url):
+            return httpx.Response(403)  # KNMI's CDN answers 403 for a file that does not exist
+        return httpx.Response(200, content=b"PK")
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     assert get_bytes("https://k.test/a.zip", "a.zip", client, raw=tmp_path) == b"PK"
     assert (tmp_path / "a.zip").read_bytes() == b"PK"
     assert get_bytes("https://k.test/missing.zip", "m.zip", client, raw=tmp_path) is None
     assert not (tmp_path / "m.zip").exists()
+    assert get_bytes("https://k.test/absent.zip", "b.zip", client, raw=tmp_path) is None

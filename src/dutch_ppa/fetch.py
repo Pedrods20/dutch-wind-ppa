@@ -79,12 +79,12 @@ def get_json(
 def get_bytes(
     url: str, cache_name: str, client: httpx.Client | None = None, *, raw: Path | None = None
 ) -> bytes | None:
-    """Download a binary file once. Returns None when the server has no such file (404)."""
+    """Download a binary file once. Returns None when the server has no such file (403/404)."""
     path = (raw or RAW) / cache_name
     if path.exists():
         return path.read_bytes()
     resp = _client(client).get(url)
-    if resp.status_code == 404:
+    if resp.status_code in (403, 404):  # KNMI's CDN answers 403 for a missing file
         return None
     resp.raise_for_status()
     path.parent.mkdir(parents=True, exist_ok=True)
