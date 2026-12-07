@@ -40,7 +40,7 @@ const GRID = dark ? "#383835" : "#e4e3df";
 
 # How much more is a flat block worth than Dutch wind?
 
-<p class="lede">A flat block could cost up to <b>${eur(summary.premium_2025)}/MWh</b> more than a Dutch wind power purchase agreement (PPA) before losing its energy cost advantage in the modelled ${DETAIL} delivery year. The comparison assumes a steady ${summary.load_mw}&nbsp;MW buyer, a €${summary.k_ref}/MWh wind contract price and settlement of shortfalls and surpluses at day-ahead prices.</p>
+<p class="lede">In the modelled ${DETAIL} delivery year, the flat block broke even on energy costs at a premium of <b>${eur(summary.premium_2025)}/MWh</b> over the €${summary.k_ref}/MWh strike price of the Dutch wind power purchase agreement (PPA). The comparison assumes a steady ${summary.load_mw}&nbsp;MW load and settlement of shortfalls and surpluses at day-ahead prices.</p>
 
 <p class="answer">The timing of wind output accounts for <b>${eur(summary.shape_2025)}/MWh</b> of that premium. Wind supplied <b>${pct(summary.annual_match_2025)}</b> of annual demand, while <b>${pct(summary.hourly_match_2025)}</b> of demand was met in the same hour. <a href="#simulator">Test different contract terms in the simulator</a>.</p>
 
