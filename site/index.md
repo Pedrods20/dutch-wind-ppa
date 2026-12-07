@@ -40,9 +40,9 @@ const GRID = dark ? "#383835" : "#e4e3df";
 
 # How much more is a flat block worth than Dutch wind?
 
-<p class="lede">An industrial buyer with a steady 3&nbsp;MW load can sign a pay-as-produced wind PPA or buy a flat 3&nbsp;MW block. Both are struck against the same reference price. How much more per MWh can the buyer pay for the block before it costs more than the wind?</p>
+<p class="lede">A flat block could cost up to <b>${eur(summary.premium_2025)}/MWh</b> more than a Dutch wind power purchase agreement (PPA) before losing its energy cost advantage in the modelled ${DETAIL} delivery year. The comparison assumes a steady ${summary.load_mw}&nbsp;MW buyer, a €${summary.k_ref}/MWh wind contract price and settlement of shortfalls and surpluses at day-ahead prices.</p>
 
-<p class="answer">In ${DETAIL}, up to <b>${eur(summary.premium_2025)}/MWh</b> more. Of that, <b>${eur(summary.shape_2025)}</b> is the cost of wind's delivery shape, which has held at <b>${pct(sdLo)}–${pct(sdHi)}</b> of baseload for five years.</p>
+<p class="answer">The timing of wind output accounts for <b>${eur(summary.shape_2025)}/MWh</b> of that premium. Wind supplied <b>${pct(summary.annual_match_2025)}</b> of annual demand, while <b>${pct(summary.hourly_match_2025)}</b> of demand was met in the same hour. <a href="#simulator">Test different contract terms in the simulator</a>.</p>
 
 <div class="grid grid-cols-3 tiles">
   <div class="card">
@@ -72,8 +72,8 @@ const rng = ([lo, hi], f) => `${f(lo)}–${f(hi)}`;
 <div class="card terms">
   <h2>Indicative terms (hypothetical buyer, ${pct(inputs.coverage)} of annual load) · follows the simulator inputs below</h2>
   <ul>
-    <li>Accept a flat block at up to <b>${eur(termsNow.premium)}/MWh</b> above a €${inputs.k} wind strike${inputs.clause ? " with the clause" : ""}, energy only (${RECENT[0]} to ${RECENT.at(-1)}: ${rng(span("premium"), eur)}). All-in, with a €${inputs.b} balancing fee on the PPA and €${inputs.g} GOs on the block: <b>${eur(termsNow.allIn)}/MWh</b> (${rng(span("allIn"), eur)}).</li>
-    <li>Or take the pay-as-produced PPA with a negative-price clause and accept a strike uplift of up to <b>${eur(termsNow.uplift)}/MWh</b> (${rng(span("uplift"), eur)}).</li>
+    <li>On an energy-only basis, the flat block breaks even at <b>${eur(termsNow.premium)}/MWh</b> above a €${inputs.k} wind strike${inputs.clause ? " with the clause" : ""} (${RECENT[0]} to ${RECENT.at(-1)}: ${rng(span("premium"), eur)}). Including a €${inputs.b}/MWh balancing fee on the PPA and €${inputs.g}/MWh for guarantees of origin on the block, the break-even premium is <b>${eur(termsNow.allIn)}/MWh</b> (${rng(span("allIn"), eur)}).</li>
+    <li>A negative-price clause raises the break-even wind contract price by up to <b>${eur(termsNow.uplift)}/MWh</b> (${rng(span("uplift"), eur)}).</li>
     <li>As a shape discount: a block premium of about <b>${pct(termsNow.shapeDiscount, 1)}</b> of the forward baseload (${rng(span("shapeDiscount"), (v) => pct(v, 1))}), or <b>${eur(termsNow.blockPremiumAtForward)}/MWh</b> at F = ${eur(inputs.forward, 0)}.</li>
   </ul>
   <p class="muted small">Modelled from observed prices and wind. The fee, GO cost and forward baseload are illustrative assumptions, not market quotes.</p>
@@ -83,10 +83,10 @@ const rng = ([lo, hi], f) => `${f(lo)}–${f(hi)}`;
 
 The buyer has a flat 3&nbsp;MW load (26,280&nbsp;MWh a year), similar to a data centre's baseload. It compares two hedges, each settled against the Dutch day-ahead price:
 
-- **Wind PPA.** A share of a hypothetical 10&nbsp;MW park near Hoek van Holland, paid at strike K for every MWh it produces. The share is sized ex ante so that the park's long-term mean output (**P50: the mean over the ten previous delivery years**) covers 100% of annual load. For ${DETAIL} the P50 is ${summary.p50_2025.toFixed(2)}&nbsp;MW, so the buyer takes ${pct(summary.s_2025, 1)} of the park.
+- **Wind PPA.** A share of a hypothetical 10&nbsp;MW park near Hoek van Holland, paid at strike K for every MWh it produces. The share is sized ex ante so that the park's **average output over the ten preceding delivery years** covers 100% of annual load. For ${DETAIL} the ten-year average is ${summary.p50_2025.toFixed(2)}&nbsp;MW, so the buyer takes ${pct(summary.s_2025, 1)} of the park.
 - **Flat block.** 3&nbsp;MW in every hour at strike K plus a premium.
 
-Whatever the contract does not cover, the buyer buys at the day-ahead price; any surplus it sells at that same price, negative prices included. The **break-even premium** is the premium that makes both deals cost the same over the delivery year. It splits into a **shape** part, the baseload price minus the wind's capture price (independent of K), and a **volume** part, from the wind year delivering more or less than P50.
+Whatever the contract does not cover, the buyer buys at the day-ahead price; any surplus it sells at that same price, negative prices included. The **break-even premium** is the premium that makes both deals cost the same over the delivery year. It splits into a **shape** part, the baseload price minus the wind's capture price (independent of K), and a **volume** part, from the wind year delivering more or less than the sizing assumption.
 
 ## Two days in June 2026
 
@@ -154,7 +154,7 @@ const filledMonths = [...new Set(monthly.filter((d) => d.filled_hours > 0).map((
 const monthTotal = (m, st) => monthly.filter((d) => d.month === m && d.structure === st).reduce((a, d) => a + d.contract_eur + d.spot_eur, 0);
 const ppaDearer = MONTHS.filter((m) => monthTotal(m, "ppa") > monthTotal(m, "block")).length;
 display(Plot.plot({
-  title: ppaDearer === 12 ? "The wind PPA costs more in every month" : `The wind PPA costs more in ${ppaDearer} of 12 months`,
+  title: ppaDearer === 12 ? "At the same contract price, the wind PPA costs more each month" : `At the same contract price, the wind PPA costs more in ${ppaDearer} of 12 months`,
   subtitle: `Buyer cost by structure, € thousand, at K = €${summary.k_ref}. Months marked * contain gap-filled wind hours.`,
   width, height: 300, marginLeft: 50, marginBottom: 40,
   fx: {domain: MONTHS, tickFormat: (m) => monthName(m) + (filledMonths.includes(m) ? "*" : ""), label: null, padding: 0.15},
@@ -202,7 +202,7 @@ display(Plot.plot({
 }));
 ```
 
-Negative prices were absent until 2018-19, reached ${Math.round(d3.max(yearly, (d) => d.neg_hours))} hour-equivalents at their peak in ${d3.greatest(yearly, (d) => d.neg_hours).year}, and stood at ${Math.round(summary.neg_hours_2025)} in ${DETAIL}. The shape discount rose with them and has stayed between ${pct(sdLo)} and ${pct(sdHi)} over the last five years, without a clear trend. Price levels moved far more: the baseload ran from ${eur(d3.min(yearly, (d) => d.baseload), 0)} to ${eur(d3.max(yearly, (d) => d.baseload), 0)}/MWh. That is why the discount, not the euro premium, is the number that carries over to a new deal.
+Negative prices were absent until 2018-19, reached ${Math.round(d3.max(yearly, (d) => d.neg_hours))} hour-equivalents at their peak in ${d3.greatest(yearly, (d) => d.neg_hours).year}, and stood at ${Math.round(summary.neg_hours_2025)} in ${DETAIL}. The shape discount rose with them and has stayed between ${pct(sdLo)} and ${pct(sdHi)} over the last five years, without a clear trend. Price levels moved far more: the baseload ran from ${eur(d3.min(yearly, (d) => d.baseload), 0)} to ${eur(d3.max(yearly, (d) => d.baseload), 0)}/MWh. The historical discount gives buyers a starting point for testing a new deal. The resulting premium still depends on the forward baseload price and the project’s generation profile.
 
 <div class="table-wrap">
 <table>
@@ -211,7 +211,7 @@ Negative prices were absent until 2018-19, reached ${Math.round(d3.max(yearly, (
 </table>
 </div>
 
-The volume part changes sign from year to year. A windier year than P50 leaves the PPA buyer with more energy at K than it needs, and its value depends on whether K sits above or below that year's prices. In 2021-22, at a €241 baseload, under-delivery against P50 forced the buyer to buy the gap at very high prices: ${eur(yearly.find((d) => d.year === "2021-22").volume)}/MWh of the premium came from volume.
+The volume part changes sign from year to year. A year with output above the sizing assumption leaves the PPA buyer with more energy at K than it needs, and its value depends on whether K sits above or below that year's prices. In 2021-22, at a €241 baseload, under-delivery relative to the sizing assumption forced the buyer to buy the gap at very high prices: ${eur(yearly.find((d) => d.year === "2021-22").volume)}/MWh of the premium came from volume.
 
 ## Residual risk
 
@@ -322,7 +322,7 @@ const r = simulate(sim, {...inputs, year});
 ```
 
 <div class="card verdict">
-  <p>At a quoted premium of <b>${eur(inputs.quote)}/MWh</b>, the <b>${r.verdict.cheaper === "block" ? "flat block" : "wind PPA"}</b> is cheaper by <b>${eur(Math.abs(r.verdict.delta))}/MWh</b>. The all-in break-even is ${eur(r.allIn)}/MWh.</p>
+  <p>At a quoted premium of <b>${eur(inputs.quote)}/MWh</b>, the <b>${r.verdict.cheaper === "block" ? "flat block" : "wind PPA"}</b> is cheaper by <b>${eur(Math.abs(r.verdict.delta))}/MWh</b>. Including balancing and certificate fees, the break-even premium is ${eur(r.allIn)}/MWh.</p>
 </div>
 
 <div class="table-wrap">
@@ -345,7 +345,7 @@ const r = simulate(sim, {...inputs, year});
 <tr><td>Shape premium</td><td>${eur(r.shape)}</td></tr>
 <tr><td>Volume premium</td><td>${eur(r.volume)}</td></tr>
 <tr><td><b>Energy-only premium</b></td><td><b>${eur(r.premium)}</b></td></tr>
-<tr><td>All-in premium (fee and GOs)</td><td>${eur(r.allIn)}</td></tr>
+<tr><td>Premium including balancing and certificate fees</td><td>${eur(r.allIn)}</td></tr>
 <tr><td>Clause strike uplift</td><td>${eur(r.uplift)}</td></tr>
 <tr><td>Shape discount × F</td><td>${pct(r.shapeDiscount, 1)} × ${eur(inputs.forward, 0)} = ${eur(r.blockPremiumAtForward)}</td></tr>
 </tbody>
@@ -361,10 +361,10 @@ Observed data: NL day-ahead prices, KNMI hourly wind at Hoek van Holland, and th
 - **Park (modelled).** 10&nbsp;MW, hub-height wind = 1.4 × the station's hourly mean wind speed (`FH`), output rising with the cube of wind speed from 3 to 12&nbsp;m/s and zero from 25&nbsp;m/s. This is a transparent approximation, not a turbine model. Hourly output is repeated over quarter-hours from October 2025.
 - **Gap filling (modelled).** Missing station-330 hours are filled from station 215 Voorschoten (from 2014) or 344 Rotterdam (before) by a linear fit over the hours both report. ${yearly.filter((d) => d.filled_hours > 0).map((d) => `${Math.round(d.filled_hours)} hours in ${d.year}`).join(" and ")} are filled. The yearly table and the monthly chart mark them, and the ${DETAIL} premium is also reported without the affected days.
 - **Load (hypothetical).** Flat 3&nbsp;MW; the day-peak alternative (4&nbsp;MW from 08:00 to 20:00, 2&nbsp;MW otherwise) has the same energy over the year. Its daily energy matches too, except on the two clock-change days (±1&nbsp;MWh).
-- **Contract (hypothetical).** Reference strike K = €${summary.k_ref}/MWh, the same nominal value in every year. The shape premium does not depend on K; the volume premium does. The PPA share is fixed ex ante from a ten-year P50.
+- **Contract (hypothetical).** Reference strike K = €${summary.k_ref}/MWh, the same nominal value in every year. The shape premium does not depend on K; the volume premium does. The PPA share is fixed ex ante using the preceding ten-year production average.
 - **Settlement.** Shortfalls are bought and surpluses sold at the day-ahead price, negative prices included. Intraday and imbalance costs are not simulated: that would need historical wind forecasts. The balancing fee b (€${summary.b_ref}/MWh) stands in for them, and the GO cost g (€${summary.g_ref}/MWh) makes the block's renewable claim equal to the PPA's. Both are illustrative, not quotes.
 - **Out of scope.** Grid tariffs, supply fees, credit risk, forward curves, price forecasts and price scenarios. Eleven delivery years are shown one by one, with ranges, rather than as a probability distribution.
-- **Pilot footnote.** The original two-day pilot priced 28–29 June 2026 with the whole 10&nbsp;MW park and a block equal to the realised mean output over those two days. It gives ${eur(summary.pilot.premium)}/MWh, and the test suite still reproduces it. The base case differs because it sizes the share to load on a ten-year P50 and prices a whole year.
+- **Pilot footnote.** The original two-day pilot priced 28–29 June 2026 with the whole 10&nbsp;MW park and a block equal to the realised mean output over those two days. It gives ${eur(summary.pilot.premium)}/MWh, and the test suite still reproduces it. The base case differs because it sizes the share to load using the preceding ten-year production average and prices a whole year.
 
 ## Sources and licences
 
